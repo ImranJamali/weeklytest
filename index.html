@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MS Word &amp; MS PowerPoint — 100 Question Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213A;
+    --ink-2:#2A3A5C;
+    --paper:#EDF0F6;
+    --card:#FFFFFF;
+    --line:#D6DDE8;
+    --line-soft:#E7ECF3;
+    --muted:#65728C;
+    --word:#1F4E8C;
+    --ppt:#C0431F;
+    --pass:#0E7A4A;
+    --fail:#B3261E;
+    --warn:#B26A00;
+    --radius:10px;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{margin:0;padding:0;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;}
+
+  h1,h2,h3{
+    font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;
+    font-weight:800;
+    letter-spacing:-0.02em;
+    line-height:1.1;
+    margin:0;
+  }
+
+  /* ---------- top bar ---------- */
+  .bar{
+    position:sticky;top:0;z-index:50;
+    background:var(--ink);
+    color:#fff;
+    border-bottom:3px solid var(--ppt);
+  }
+  .bar-in{
+    max-width:1180px;margin:0 auto;padding:10px 20px;
+    display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  }
+  .brand{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;letter-spacing:-0.01em;}
+  .brand span{color:#8FB4E8;}
+  .brand em{font-style:normal;color:#F0A184;}
+  .bar-spacer{flex:1;}
+  .stat{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;
+    text-transform:uppercase;letter-spacing:0.08em;color:#A9B7D0;
+  }
+  .stat b{color:#fff;font-weight:600;}
+  .clock{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;
+    padding:2px 12px;border:1px solid rgba(255,255,255,.28);border-radius:8px;
+    min-width:112px;text-align:center;
+  }
+  .clock.low{color:#FFC58A;border-color:#FFC58A;}
+  .clock.critical{color:#FF9E8A;border-color:#FF9E8A;animation:tick 1s steps(2) infinite;}
+  @keyframes tick{50%{opacity:.45;}}
+
+  .track{height:3px;background:rgba(255,255,255,.14);}
+  .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--word),var(--ppt));transition:width .25s ease;}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 90px;}
+  .cols{display:grid;grid-template-columns:1fr 232px;gap:26px;align-items:start;}
+
+  /* ---------- intro ---------- */
+  .intro{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;max-width:760px;margin:26px auto;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+  }
+  .intro h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px;}
+  .intro h1 .w{color:var(--word);}
+  .intro h1 .p{color:var(--ppt);}
+  .lede{color:var(--muted);margin:10px 0 26px;max-width:52ch;}
+  .rules{list-style:none;margin:0 0 28px;padding:0;border-top:1px solid var(--line-soft);}
+  .rules li{
+    display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line-soft);
+    font-size:15px;
+  }
+  .rules b{
+    font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:13px;
+    color:var(--muted);min-width:92px;text-transform:uppercase;letter-spacing:.06em;
+    padding-top:2px;
+  }
+
+  .btn{
+    font-family:"IBM Plex Sans",sans-serif;font-size:15px;font-weight:600;
+    border:1px solid transparent;border-radius:8px;padding:12px 22px;
+    cursor:pointer;transition:background .15s ease,transform .1s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--ink);color:#fff;}
+  .btn-primary:hover{background:var(--ink-2);}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{background:var(--paper);}
+  .btn-danger{background:var(--ppt);color:#fff;}
+  .btn-danger:hover{background:#A93916;}
+  .btn:focus-visible,a:focus-visible,.opt:focus-within,.cell:focus-visible{outline:3px solid #4C7FD1;outline-offset:2px;}
+
+  /* ---------- questions ---------- */
+  .qhead{display:flex;align-items:baseline;gap:12px;margin:6px 0 18px;flex-wrap:wrap;}
+  .qhead h2{font-size:20px;}
+  .qhead .note{font-size:13px;color:var(--muted);}
+
+  .q{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:14px;scroll-margin-top:96px;
+  }
+  .q-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .qnum{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    color:#fff;background:var(--ink);border-radius:5px;padding:2px 7px;
+    font-variant-numeric:tabular-nums;
+  }
+  .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;padding:2px 8px;border-radius:20px;font-weight:500;
+  }
+  .tag.w{color:var(--word);background:#E7EFFA;}
+  .tag.p{color:var(--ppt);background:#FBEAE4;}
+  .verdict{
+    margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.09em;text-transform:uppercase;font-weight:600;display:none;
+  }
+  .q.graded .verdict{display:block;}
+  .verdict.ok{color:var(--pass);}
+  .verdict.no{color:var(--fail);}
+  .verdict.skip{color:var(--warn);}
+
+  .q-text{font-size:16.5px;font-weight:500;margin-bottom:14px;}
+
+  .opts{display:grid;gap:8px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:11px;
+    border:1px solid var(--line);border-radius:8px;padding:10px 13px;
+    cursor:pointer;transition:border-color .12s ease,background .12s ease;
+  }
+  .opt:hover{border-color:#9FB2CF;background:#FAFBFD;}
+  .opt input{position:absolute;opacity:0;width:0;height:0;}
+  .mark{
+    flex:none;width:22px;height:22px;border:1px solid #A9B6CC;border-radius:50%;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:600;color:var(--muted);
+    display:flex;align-items:center;justify-content:center;margin-top:1px;
+    transition:all .12s ease;
+  }
+  .opt.picked{border-color:var(--ink);background:#F3F6FB;}
+  .opt.picked .mark{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .opt-text{font-size:15px;}
+
+  .q.graded .opt{cursor:default;}
+  .q.graded .opt:hover{border-color:var(--line);background:transparent;}
+  .q.graded .opt.picked{background:transparent;}
+  .opt.right{border-color:var(--pass);background:#EAF6F0 !important;}
+  .opt.right .mark{background:var(--pass);border-color:var(--pass);color:#fff;}
+  .opt.wrong{border-color:var(--fail);background:#FCECEA !important;}
+  .opt.wrong .mark{background:var(--fail);border-color:var(--fail);color:#fff;}
+
+  .why{
+    display:none;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);
+    font-size:14px;color:var(--muted);
+  }
+  .q.graded .why{display:block;}
+  .why b{color:var(--ink);font-weight:600;}
+
+  /* ---------- answer sheet rail ---------- */
+  .rail{position:sticky;top:88px;}
+  .sheet{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;
+  }
+  .sheet h3{
+    font-size:12px;font-family:"IBM Plex Mono",monospace;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:11px;
+  }
+  .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;}
+  .cell{
+    aspect-ratio:1;border:1px solid var(--line);border-radius:4px;background:#fff;
+    font-family:"IBM Plex Mono",monospace;font-size:9px;color:#9AA6BC;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+    transition:all .12s ease;
+  }
+  .cell:hover{border-color:var(--ink);}
+  .cell.done{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .cell.here{box-shadow:0 0 0 2px #4C7FD1;}
+  .cell.ok{background:var(--pass);border-color:var(--pass);color:#fff;}
+  .cell.no{background:var(--fail);border-color:var(--fail);color:#fff;}
+  .cell.miss{background:#FDF3E0;border-color:#E3BE7C;color:#8A6A2A;}
+  .legend{
+    margin-top:12px;padding-top:11px;border-top:1px solid var(--line-soft);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);
+    display:grid;gap:5px;
+  }
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle;}
+  .rail .btn{width:100%;margin-top:13px;}
+
+  .railtoggle{display:none;}
+
+  /* ---------- result ---------- */
+  .result{
+    display:none;background:var(--card);border:1px solid var(--line);
+    border-top:5px solid var(--ink);border-radius:var(--radius);
+    padding:26px;margin-bottom:22px;scroll-margin-top:96px;
+  }
+  .result.show{display:block;}
+  .result.pass{border-top-color:var(--pass);}
+  .result.fail{border-top-color:var(--fail);}
+  .score{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:6px;}
+  .score .big{
+    font-family:"IBM Plex Mono",monospace;font-size:56px;font-weight:600;line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .score .of{font-family:"IBM Plex Mono",monospace;font-size:20px;color:var(--muted);padding-bottom:6px;}
+  .stamp{
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;
+    letter-spacing:.04em;text-transform:uppercase;padding:4px 14px;border-radius:6px;margin-bottom:4px;
+  }
+  .stamp.pass{color:var(--pass);background:#E7F5EE;}
+  .stamp.fail{color:var(--fail);background:#FBEBE9;}
+  .verdict-line{color:var(--muted);font-size:15px;margin:8px 0 20px;}
+  .breakdown{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;
+    background:var(--line-soft);border:1px solid var(--line-soft);border-radius:8px;overflow:hidden;
+  }
+  .bd{background:#fff;padding:13px 15px;}
+  .bd span{
+    display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;
+  }
+  .bd b{font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;}
+  .bd.w b{color:var(--word);}
+  .bd.p b{color:var(--ppt);}
+  .result-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+    background:var(--ink);color:#fff;padding:11px 20px;border-radius:8px;
+    font-size:14px;z-index:80;opacity:0;pointer-events:none;transition:opacity .25s ease;
+  }
+  .toast.show{opacity:1;}
+
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+  .footnote{margin-top:26px;font-size:13px;color:var(--muted);text-align:center;}
+
+  @media (max-width:900px){
+    .cols{grid-template-columns:1fr;}
+    .rail{position:static;order:-1;}
+    .railtoggle{
+      display:block;width:100%;text-align:left;background:var(--card);
+      border:1px solid var(--line);border-radius:var(--radius);padding:12px 15px;
+      font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;
+      text-transform:uppercase;color:var(--muted);cursor:pointer;
+    }
+    .sheet{display:none;margin-top:8px;}
+    .sheet.open{display:block;}
+    .clock{font-size:22px;min-width:96px;}
+    .intro{padding:24px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar" style="display:none">
+  <div class="bar-in">
+    <div class="brand">MS <span>Word</span> &amp; <em>PowerPoint</em> Test</div>
+    <div class="bar-spacer"></div>
+    <div class="stat">Answered <b id="answeredCount">0</b>/100</div>
+    <div class="clock mono" id="clock">30:00</div>
+  </div>
+  <div class="track"><i id="track"></i></div>
+</div>
+
+<!-- INTRO -->
+<section class="intro" id="intro">
+  <div class="eyebrow">Practice examination · 100 marks</div>
+  <h1><span class="w">Microsoft Word</span><br>&amp; <span class="p">PowerPoint</span></h1>
+  <p class="lede">One hundred multiple-choice questions, arranged from basic to advanced. Fifty on Word, fifty on PowerPoint, mixed together in order of difficulty.</p>
+  <ul class="rules">
+    <li><b>Questions</b><span>100 questions, one correct option each. Easy first, hardest last.</span></li>
+    <li><b>Marking</b><span>1 mark per correct answer. No negative marking for wrong or skipped answers.</span></li>
+    <li><b>Pass mark</b><span>40 out of 100. Below 40 is a fail.</span></li>
+    <li><b>Time</b><span>30 minutes. The paper submits itself the moment the clock reaches zero.</span></li>
+    <li><b>Results</b><span>Submitting ends the test and shows your marks alongside every correct answer.</span></li>
+  </ul>
+  <button class="btn btn-primary" id="startBtn">Start the test</button>
+</section>
+
+<!-- TEST -->
+<main class="wrap" id="test" style="display:none">
+  <div class="cols">
+    <div>
+      <section class="result" id="result" tabindex="-1"></section>
+
+      <div class="qhead">
+        <h2 id="qhead-title">Answer all 100 questions</h2>
+        <span class="note">Word questions are tagged in blue, PowerPoint in orange.</span>
+      </div>
+
+      <div id="questions"></div>
+
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-danger" id="submitBtn">Submit and see marks</button>
+        <button class="btn btn-ghost" id="topBtn">Back to top</button>
+      </div>
+      <p class="footnote">Nothing is stored anywhere. Reloading the page starts a fresh attempt.</p>
+    </div>
+
+    <aside class="rail">
+      <button class="railtoggle" id="railToggle">Answer sheet ▾</button>
+      <div class="sheet" id="sheet">
+        <h3>Answer sheet</h3>
+        <div class="grid" id="grid"></div>
+        <div class="legend" id="legend">
+          <div><i style="background:var(--ink)"></i>Answered</div>
+          <div><i style="background:#fff;border:1px solid var(--line)"></i>Not answered</div>
+        </div>
+        <button class="btn btn-danger" id="submitBtn2">Submit</button>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<div class="sr" id="announce" aria-live="polite"></div>
+
+<script>
+/* ---------------------------------------------------------
+   Question bank — 50 Word (w) + 50 PowerPoint (p), easy → hard
+   a = index of the correct option in the o[] array
+--------------------------------------------------------- */
+const BANK = [
+{app:"w",q:"What is the default file extension of a document saved in Word 2007 and later?",o:[".doc",".docx",".txt",".wdoc"],a:1},
+{app:"p",q:"What is the default file extension of a presentation saved in PowerPoint 2007 and later?",o:[".ppt",".pps",".pptx",".ppx"],a:2},
+{app:"w",q:"What does Ctrl+S do in Word?",o:["Saves the document","Selects all text","Runs the spell check","Applies strikethrough"],a:0},
+{app:"p",q:"A single page of a PowerPoint presentation is called a:",o:["Page","Sheet","Slide","Frame"],a:2},
+{app:"w",q:"Which shortcut copies the selected text?",o:["Ctrl+X","Ctrl+C","Ctrl+V","Ctrl+P"],a:1},
+{app:"p",q:"Pressing F5 in PowerPoint will:",o:["Save the file","Start the slide show from the first slide","Insert a new slide","Open the Design tab"],a:1},
+{app:"w",q:"Bold, Italic and Underline are found on which tab?",o:["Insert","Home","Design","Review"],a:1},
+{app:"p",q:"Which tab is used to insert a picture into a slide?",o:["Home","Insert","View","Transitions"],a:1},
+{app:"w",q:"Ctrl+Z is the shortcut for:",o:["Redo","Undo","Zoom","Zip the file"],a:1},
+{app:"p",q:"Shift+F5 starts the slide show:",o:["From the first slide","From the current slide","In Presenter View","In a loop"],a:1},
+{app:"w",q:"Which shortcut makes the selected text bold?",o:["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+D"],a:0},
+{app:"p",q:"Which key ends a slide show that is running?",o:["Enter","Esc","Tab","Backspace"],a:1},
+{app:"w",q:"A red wavy underline under a word usually means:",o:["A grammar mistake","A possible spelling mistake","A tracked change","A hyperlink"],a:1},
+{app:"p",q:"Where does a presenter type speaker notes?",o:["In the notes pane below the slide","In the comments pane","In the header area","In the Slide Master"],a:0},
+{app:"w",q:"Ctrl+P opens the:",o:["Paste options","Print screen","Paragraph dialog","Page setup"],a:1},
+{app:"p",q:"Which view shows small thumbnails of every slide so they can be reordered?",o:["Reading View","Slide Sorter","Notes Page","Outline View"],a:1},
+{app:"w",q:"Ctrl+A is used to:",o:["Align text left","Select everything in the document","Turn on AutoSave","Insert a table"],a:1},
+{app:"p",q:"An effect that plays when moving from one slide to the next is called a:",o:["Animation","Transition","Trigger","Variant"],a:1},
+{app:"w",q:"Word Count is found on which tab?",o:["Home","Insert","Review","References"],a:2},
+{app:"p",q:"An effect applied to a picture or a line of text on a slide is called an:",o:["Transition","Animation","Theme","Add-in"],a:1},
+{app:"w",q:"What is the default page orientation in Word?",o:["Landscape","Portrait","Square","Mirrored"],a:1},
+{app:"p",q:"Themes are found on which tab?",o:["Home","Design","Insert","View"],a:1},
+{app:"w",q:"Ctrl+X performs which action?",o:["Cut","Copy","Close the file","Delete the file"],a:0},
+{app:"p",q:"Ctrl+M in PowerPoint will:",o:["Move a slide","Insert a new slide","Merge two shapes","Mute the audio"],a:1},
+{app:"w",q:"Which view shows the document exactly as it will be printed?",o:["Draft","Web Layout","Print Layout","Outline"],a:2},
+{app:"p",q:"In Normal view, slide thumbnails appear:",o:["Along the bottom","In a pane on the left","In a floating window","On the second monitor"],a:1},
+{app:"w",q:"Ctrl+E aligns the selected paragraph to the:",o:["Centre","Left","Right","Both margins"],a:0},
+{app:"p",q:"The dotted boxes on a slide layout that hold text or pictures are called:",o:["Placeholders","Text boxes","Containers","Panels"],a:0},
+{app:"w",q:"Ctrl+F is used to:",o:["Find text in the document","Open Format Painter","Insert a footnote","Change the font"],a:0},
+{app:"p",q:"Which layout contains a title and one large content box?",o:["Blank","Title Slide","Title and Content","Section Header"],a:2},
+{app:"w",q:"Ctrl+N creates a:",o:["New document","Numbered list","New section","New heading"],a:0},
+{app:"p",q:"Ctrl+S in PowerPoint will:",o:["Start the show","Save the presentation","Insert a shape","Open Slide Sorter"],a:1},
+{app:"w",q:"Which shortcut applies italics?",o:["Ctrl+I","Ctrl+T","Ctrl+L","Ctrl+K"],a:0},
+{app:"p",q:"Which tab contains the command to change slide size to 16:9 or 4:3?",o:["Home","Design","View","Insert"],a:1},
+{app:"w",q:"Which feature repeats the same content at the top of every printed page?",o:["Footer","Header","Caption","Watermark"],a:1},
+{app:"p",q:"Which command copies a slide together with all of its content?",o:["Reset Slide","Duplicate Slide","Reuse Slides","New Slide"],a:1},
+{app:"w",q:"Ctrl+Enter inserts a:",o:["Page break","Line break","Column break","Section break"],a:0},
+{app:"p",q:"Which view is used to change the design of every slide at once?",o:["Normal","Slide Sorter","Slide Master","Reading View"],a:2},
+{app:"w",q:"Mail Merge is found on which tab?",o:["References","Mailings","Review","Insert"],a:1},
+{app:"p",q:"Which file format opens straight into a running slide show?",o:[".pptx",".ppsx",".potx",".pdf"],a:1},
+{app:"w",q:"Ctrl+Shift+> will:",o:["Increase the font size","Decrease the font size","Apply superscript","Increase the indent"],a:0},
+{app:"p",q:"Which feature shows notes and a timer to the presenter while the audience sees only the slide?",o:["Reading View","Presenter View","Notes Page","Handout Master"],a:1},
+{app:"w",q:"Track Changes is found on which tab?",o:["Home","Insert","Review","View"],a:2},
+{app:"p",q:"Rehearse Timings is found on which tab?",o:["Transitions","Animations","Slide Show","Review"],a:2},
+{app:"w",q:"Ctrl+Shift+C copies:",o:["The formatting of the selected text","The selected text","The whole document","The clipboard history"],a:0},
+{app:"p",q:"Which shortcut inserts a hyperlink?",o:["Ctrl+H","Ctrl+K","Ctrl+L","Ctrl+J"],a:1},
+{app:"p",q:"Slide Master view is opened from which tab?",o:["Design","View","Insert","Slide Show"],a:1},
+{app:"w",q:"An automatic Table of Contents in Word is built from:",o:["Bold text","The built-in heading styles","Bookmarks","Page numbers"],a:1},
+{app:"p",q:"Merge Shapes (Union, Subtract, Intersect) appears on:",o:["The Shape Format tab when a shape is selected","The Home tab at all times","The Insert tab","The Animations tab"],a:0},
+{app:"w",q:"The main purpose of using Styles is:",o:["Consistent formatting that can be updated in one place","Faster typing","A smaller file size","Better printing quality"],a:0},
+{app:"p",q:"Which print setting places several slides on a single sheet of paper?",o:["Full Page Slides","Handouts","Notes Pages","Outline"],a:1},
+{app:"w",q:"Which break allows different headers and footers in different parts of one document?",o:["Page break","Column break","Section break","Text wrapping break"],a:2},
+{app:"p",q:"Ctrl+D in PowerPoint will:",o:["Delete the slide","Duplicate the selection","Open the Design tab","Insert a diagram"],a:1},
+{app:"w",q:"Ctrl+Shift+N applies which style?",o:["Normal","Heading 1","No Spacing","List Paragraph"],a:0},
+{app:"p",q:"The Eyedropper tool is used to:",o:["Pick up an exact colour from anywhere on the screen","Erase part of a picture","Copy an animation","Sample a font"],a:0},
+{app:"w",q:"Which view shows the document as it would appear on a web page?",o:["Draft","Web Layout","Read Mode","Outline"],a:1},
+{app:"p",q:"Which feature suggests ready-made layouts for the content already on a slide?",o:["SmartArt","Designer","Themes","Variants"],a:1},
+{app:"w",q:"The F4 key in Word:",o:["Repeats the last action","Opens Find","Saves a copy","Refreshes all fields"],a:0},
+{app:"p",q:"Which pane is used to reorder animations and adjust their timing?",o:["Selection Pane","Animation Pane","Notes Pane","Clipboard"],a:1},
+{app:"w",q:"Page margins are changed from:",o:["Layout > Margins","Home > Paragraph","View > Ruler","Insert > Page"],a:0},
+{app:"p",q:"Ctrl+G in PowerPoint will:",o:["Group the selected objects","Go to a slide","Show gridlines","Insert a graph"],a:0},
+{app:"w",q:"Ctrl+Shift+8 will:",o:["Show or hide formatting marks","Apply Heading 8","Insert a symbol","Set the font to 8 point"],a:0},
+{app:"p",q:"Which command keeps a slide in the file but skips it during the show?",o:["Delete Slide","Hide Slide","Reset Slide","Section Break"],a:1},
+{app:"w",q:"A password is added to a document from:",o:["File > Info > Protect Document","Review > Restrict Editing","Home > Lock","Insert > Password"],a:0},
+{app:"p",q:"A presentation exported as a video is saved most commonly as:",o:[".gif",".mp4",".wav",".pptv"],a:1},
+{app:"w",q:"Citations and a bibliography are inserted from which tab?",o:["Insert","References","Mailings","Review"],a:1},
+{app:"p",q:"Which view lets you type slide titles and bullet points as a plain text outline?",o:["Notes Page","Outline View","Reading View","Slide Sorter"],a:1},
+{app:"w",q:"Ctrl+Shift+L applies:",o:["A bulleted list","Left alignment","A hyperlink","Lower case"],a:0},
+{app:"p",q:"Narration is recorded from:",o:["Slide Show > Record Slide Show","Insert > Audio","Review > Read Aloud","Transitions > Sound"],a:0},
+{app:"w",q:"The default line spacing in current versions of Word is:",o:["1.0","1.08","1.15","1.5"],a:1},
+{app:"p",q:"Custom Slide Show allows you to:",o:["Present a chosen set of slides in a chosen order","Change the theme during the show","Add a custom animation","Loop the show forever"],a:0},
+{app:"w",q:"Ctrl+Shift+Enter inserts a:",o:["Column break","Page break","Table row","Line break"],a:0},
+{app:"p",q:"The Animation Painter is used to:",o:["Copy animation settings from one object to another","Draw a motion path","Recolour an animation","Preview every animation"],a:0},
+{app:"w",q:"The Format Painter is used to:",o:["Copy formatting from one place to another","Fill a shape with colour","Change the page background","Highlight text"],a:0},
+{app:"p",q:"Which transition smoothly moves and resizes matching objects between two slides?",o:["Fade","Morph","Push","Zoom"],a:1},
+{app:"w",q:"Which field code prints the current page number?",o:["{ PAGE }","{ NUMPAGES }","{ SEQ }","{ REF }"],a:0},
+{app:"p",q:"Ctrl+Shift+G will:",o:["Ungroup the selection","Group the selection","Hide the guides","Go to the first slide"],a:0},
+{app:"w",q:"Alt+Ctrl+F inserts:",o:["A footnote","A footer","A field","A form control"],a:0},
+{app:"p",q:"A .potx file is:",o:["A PowerPoint template","A slide show file","A macro-enabled presentation","A theme file"],a:0},
+{app:"w",q:"Alt+Ctrl+D inserts:",o:["An endnote","The date","A drawing canvas","A drop cap"],a:0},
+{app:"p",q:"Underneath, a .pptx file is really:",o:["A ZIP package containing XML parts","A single binary file","A plain text file","A database file"],a:0},
+{app:"w",q:"A .dotx file is:",o:["A Word template","A macro-enabled document","A read-only document","An outline file"],a:0},
+{app:"p",q:"Which setting starts an animation only when a particular object is clicked?",o:["Trigger","With Previous","After Previous","Delay"],a:0},
+{app:"w",q:"Ctrl+F9 inserts:",o:["Empty field braces","A footnote","A page break","A comment"],a:0},
+{app:"p",q:"The macro-enabled presentation format is:",o:[".pptm",".ppsx",".potx",".pptx"],a:0},
+{app:"w",q:"The macro-enabled document format is:",o:[".docm",".dotx",".docx",".docb"],a:0},
+{app:"p",q:"Which paste option keeps an Excel chart updating when the workbook changes?",o:["Paste as Picture","Keep Source Formatting and Link Data","Paste as Text","Embed as Icon"],a:1},
+{app:"w",q:"Which Review feature shows the differences between two versions of a document?",o:["Compare","Combine","Track Changes","Version History"],a:0},
+{app:"p",q:"Reuse Slides is used to:",o:["Bring slides in from another presentation","Duplicate the current slide","Reset a layout","Copy animations"],a:0},
+{app:"w",q:"Which tool allows editing of only selected parts of a document?",o:["Restrict Editing","Mark as Final","Read Mode","Inspect Document"],a:0},
+{app:"p",q:"The Accessibility Checker is found on which tab?",o:["Review","Design","View","Transitions"],a:0},
+{app:"w",q:"Alt+Shift+D inserts:",o:["A date field","A drawing canvas","A document property","A definition"],a:0},
+{app:"p",q:"Automatic slide advance after a set number of seconds is set in:",o:["Transitions > Advance Slide > After","Animations > Duration","Slide Show > Set Up Show","Design > Format Background"],a:0},
+{app:"w",q:"Which feature produces the same letter for many recipients with different names and addresses?",o:["Mail Merge","Quick Parts","Building Blocks","Templates"],a:0},
+{app:"p",q:"Embed fonts in the file is switched on from:",o:["File > Options > Save","Design > Fonts","Home > Font dialog","Insert > Text Box"],a:0},
+{app:"w",q:"Shift+F3 will:",o:["Change the case of the selected text","Repeat the last search","Open the thesaurus","Apply the last style"],a:0},
+{app:"p",q:"Which pane lists every object on a slide so hidden items can be selected?",o:["Selection Pane","Animation Pane","Clipboard","Navigation Pane"],a:0},
+{app:"w",q:"View Side by Side with Synchronous Scrolling will:",o:["Scroll two documents together","Split one document into two panes","Print two pages per sheet","Merge two documents"],a:0},
+{app:"p",q:"Which option in Set Up Show runs the presentation continuously until Esc is pressed?",o:["Loop continuously until Esc","Browsed by an individual","Show without narration","Use Presenter View"],a:0},
+{app:"w",q:"Ctrl+Alt+S in Word will:",o:["Split the document window","Save as PDF","Open the Styles pane","Insert a section break"],a:0}
+];
+
+/* --------------------------------------------------------- */
+const TOTAL = BANK.length;
+const PASS_MARK = 40;
+const DURATION = 30 * 60;
+
+const LETTERS = ["A","B","C","D"];
+let questions = [];
+let picks = new Array(TOTAL).fill(null);
+let graded = false;
+let timeLeft = DURATION;
+let timer = null;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+/* Keep the difficulty order, but shuffle the four options so the
+   correct one is not always sitting in the same place. */
+function prepare(){
+  questions = BANK.map((item, i) => {
+    const correctText = item.o[item.a];
+    const opts = shuffle(item.o);
+    return {n:i+1, app:item.app, q:item.q, o:opts, a:opts.indexOf(correctText)};
+  });
+}
+
+function buildQuestions(){
+  const box = $("questions");
+  box.innerHTML = "";
+  questions.forEach((item, i) => {
+    const card = document.createElement("section");
+    card.className = "q";
+    card.id = "q" + item.n;
+
+    const top = document.createElement("div");
+    top.className = "q-top";
+    top.innerHTML = '<span class="qnum">' + String(item.n).padStart(3,"0") + '</span>' +
+      '<span class="tag ' + item.app + '">' + (item.app === "w" ? "Word" : "PowerPoint") + '</span>' +
+      '<span class="verdict" id="v' + item.n + '"></span>';
+    card.appendChild(top);
+
+    const text = document.createElement("p");
+    text.className = "q-text";
+    text.textContent = item.q;
+    card.appendChild(text);
+
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    item.o.forEach((opt, k) => {
+      const label = document.createElement("label");
+      label.className = "opt";
+      label.dataset.q = i;
+      label.dataset.k = k;
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q" + item.n;
+      input.value = k;
+      input.addEventListener("change", () => choose(i, k));
+
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = LETTERS[k];
+
+      const span = document.createElement("span");
+      span.className = "opt-text";
+      span.textContent = opt;
+
+      label.appendChild(input);
+      label.appendChild(mark);
+      label.appendChild(span);
+      opts.appendChild(label);
+    });
+    card.appendChild(opts);
+
+    const why = document.createElement("p");
+    why.className = "why";
+    why.id = "w" + item.n;
+    card.appendChild(why);
+
+    box.appendChild(card);
+  });
+}
+
+function buildGrid(){
+  const grid = $("grid");
+  grid.innerHTML = "";
+  questions.forEach((item, i) => {
+    const cell = document.createElement("button");
+    cell.className = "cell";
+    cell.type = "button";
+    cell.id = "c" + item.n;
+    cell.textContent = item.n;
+    cell.title = "Question " + item.n;
+    cell.addEventListener("click", () => {
+      document.getElementById("q" + item.n).scrollIntoView({behavior:"smooth", block:"start"});
+      document.querySelectorAll(".cell.here").forEach(c => c.classList.remove("here"));
+      cell.classList.add("here");
+    });
+    grid.appendChild(cell);
+  });
+}
+
+function choose(i, k){
+  if(graded) return;
+  picks[i] = k;
+  const card = document.getElementById("q" + questions[i].n);
+  card.querySelectorAll(".opt").forEach(o => o.classList.remove("picked"));
+  card.querySelector('.opt[data-k="' + k + '"]').classList.add("picked");
+  document.getElementById("c" + questions[i].n).classList.add("done");
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = picks.filter(p => p !== null).length;
+  $("answeredCount").textContent = done;
+  $("track").style.width = (done / TOTAL * 100) + "%";
+}
+
+function fmt(s){
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0");
+}
+
+function tick(){
+  timeLeft--;
+  const clock = $("clock");
+  clock.textContent = fmt(Math.max(timeLeft,0));
+  clock.classList.toggle("low", timeLeft <= 300 && timeLeft > 60);
+  clock.classList.toggle("critical", timeLeft <= 60);
+  if(timeLeft === 300) say("Five minutes remaining.");
+  if(timeLeft === 60) say("One minute remaining.");
+  if(timeLeft <= 0){
+    clearInterval(timer);
+    grade(true);
+  }
+}
+
+function say(msg){
+  $("announce").textContent = msg;
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function start(){
+  prepare();
+  buildQuestions();
+  buildGrid();
+  updateProgress();
+  $("intro").style.display = "none";
+  $("bar").style.display = "block";
+  $("test").style.display = "block";
+  window.scrollTo(0,0);
+  timer = setInterval(tick, 1000);
+}
+
+function grade(auto){
+  if(graded) return;
+  if(!auto){
+    const left = picks.filter(p => p === null).length;
+    if(left > 0 && !confirm(left + " question" + (left>1?"s are":" is") + " still unanswered. Submit anyway?")) return;
+  }
+  graded = true;
+  clearInterval(timer);
+  $("clock").classList.remove("low","critical");
+
+  let score = 0, wordScore = 0, pptScore = 0, skipped = 0;
+
+  questions.forEach((item, i) => {
+    const card = document.getElementById("q" + item.n);
+    const cell = document.getElementById("c" + item.n);
+    const verdict = document.getElementById("v" + item.n);
+    const why = document.getElementById("w" + item.n);
+    const labels = card.querySelectorAll(".opt");
+
+    card.classList.add("graded");
+    labels.forEach(l => l.querySelector("input").disabled = true);
+    labels[item.a].classList.add("right");
+
+    if(picks[i] === item.a){
+      score++;
+      item.app === "w" ? wordScore++ : pptScore++;
+      verdict.textContent = "Correct · 1 mark";
+      verdict.className = "verdict ok";
+      cell.className = "cell ok";
+      why.innerHTML = "Correct answer: <b>" + LETTERS[item.a] + ". " + item.o[item.a] + "</b>";
+    } else if(picks[i] === null){
+      skipped++;
+      verdict.textContent = "Not answered · 0";
+      verdict.className = "verdict skip";
+      cell.className = "cell miss";
+      why.innerHTML = "You left this one blank. Correct answer: <b>" + LETTERS[item.a] + ". " + item.o[item.a] + "</b>";
+    } else {
+      labels[picks[i]].classList.add("wrong");
+      verdict.textContent = "Wrong · 0";
+      verdict.className = "verdict no";
+      cell.className = "cell no";
+      why.innerHTML = "You chose <b>" + LETTERS[picks[i]] + ". " + item.o[picks[i]] +
+        "</b>. Correct answer: <b>" + LETTERS[item.a] + ". " + item.o[item.a] + "</b>";
+    }
+  });
+
+  const used = DURATION - Math.max(timeLeft, 0);
+  const passed = score >= PASS_MARK;
+  const box = $("result");
+  box.className = "result show " + (passed ? "pass" : "fail");
+  box.innerHTML =
+    '<div class="score">' +
+      '<div class="big mono">' + score + '</div>' +
+      '<div class="of">/ 100</div>' +
+      '<div class="stamp ' + (passed ? "pass" : "fail") + '">' + (passed ? "Pass" : "Fail") + '</div>' +
+    '</div>' +
+    '<p class="verdict-line">' +
+      (auto ? "Time ran out, so the paper was submitted automatically. " : "") +
+      (passed
+        ? "You scored " + score + " out of 100. The pass mark is 40."
+        : "You scored " + score + " out of 100, below the pass mark of 40. " +
+          "Work through the questions you missed and try again.") +
+    '</p>' +
+    '<div class="breakdown">' +
+      '<div class="bd w"><span>MS Word</span><b>' + wordScore + '/50</b></div>' +
+      '<div class="bd p"><span>PowerPoint</span><b>' + pptScore + '/50</b></div>' +
+      '<div class="bd"><span>Percentage</span><b>' + score + '%</b></div>' +
+      '<div class="bd"><span>Left blank</span><b>' + skipped + '</b></div>' +
+      '<div class="bd"><span>Time used</span><b>' + fmt(used) + '</b></div>' +
+    '</div>' +
+    '<div class="result-actions">' +
+      '<button class="btn btn-primary" id="reviewBtn">Review every answer</button>' +
+      '<button class="btn btn-ghost" id="retakeBtn">Take the test again</button>' +
+    '</div>';
+
+  $("qhead-title").textContent = "Your answers, with the correct one marked";
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "Submitted";
+  $("submitBtn").className = "btn btn-ghost";
+  $("submitBtn2").style.display = "none";
+
+  $("legend").innerHTML =
+    '<div><i style="background:var(--pass)"></i>Correct</div>' +
+    '<div><i style="background:var(--fail)"></i>Wrong</div>' +
+    '<div><i style="background:#FDF3E0;border:1px solid #E3BE7C"></i>Left blank</div>';
+
+  $("reviewBtn").addEventListener("click", () => {
+    document.getElementById("q1").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  $("retakeBtn").addEventListener("click", () => location.reload());
+
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+  box.focus();
+}
+
+$("startBtn").addEventListener("click", start);
+$("submitBtn").addEventListener("click", () => grade(false));
+$("submitBtn2").addEventListener("click", () => grade(false));
+$("topBtn").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+$("railToggle").addEventListener("click", () => $("sheet").classList.toggle("open"));
+window.addEventListener("beforeunload", e => {
+  if(!graded && timer){ e.preventDefault(); e.returnValue = ""; }
+});
+</script>
+</body>
+</html>
